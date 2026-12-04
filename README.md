@@ -10,6 +10,13 @@ This repository contains a small empirical project in Python. It revisits the ma
 
 The project was carried out at Bocconi University as an independent, additional in-depth project under the supervision of Prof. Carlo Devillanova. The full write-up is in `report.pdf`.
 
+## Why this was challenging and how I dealt with it
+
+- **Constructing a consistent unit of observation.** For the largest economies, Doing Business reports separate city rows: one city at first, and two from 2015. These sit alongside a country-level composite row. I kept the composite row to obtain one observation per country-year. In the appendix I re-estimated the cross-section using the largest-city row instead, and the main coefficients barely change.
+- **Merging four sources with inconsistent identifiers.** Doing Business, World Bank GDP, WGI and V-Dem use different country codes and coverage. I built a standardized merge key, explicitly checked unmatched codes (for example Kosovo and Taiwan), and reported the observations lost at each step, rather than letting merges silently drop countries.
+- **Data problems before taking logs.** Slovenia's 2017 entry cost is exactly zero, so its log is undefined. I defined log cost only for positive values and reported a positive-cost sample alongside the full one, so that the change in N is visible.
+- **Separating correlation patterns from within-country evidence.** The cross-sectional results could reflect persistent country characteristics. I extended the analysis to a 2010–2017 panel, decomposed the variation into between- and within-country parts, and compared pooled OLS with country and year fixed-effects models, clustering standard errors by country. The democracy–regulation association disappears once country fixed effects are included. I interpret this as evidence that it is driven by persistent cross-country differences, given that entry regulation varies little within countries.
+
 ## Main findings
 
 - Richer countries regulate entry less. In a regression of log procedures on log GDP per capita the coefficient is −0.092 (s.e. 0.027), and the gradient is steepest for official entry cost.
